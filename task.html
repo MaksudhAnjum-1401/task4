@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digit Reversal Utility</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f2f2f2;
+        }
+
+        h2 {
+            text-align: center;
+            color: #007bff;
+        }
+
+        p {
+            text-align: center;
+            color: gray;
+        }
+
+        h5 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            border: 2px solid black;
+            border-radius: 10px;
+            width: 350px;
+            margin: 50px auto;
+            padding: 20px;
+            height: auto;
+            background-color: #fff;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        input[type="number"] {
+            display: block;
+            width: 80%;
+            margin: 10px auto;
+            padding: 8px;
+            border-radius: 5px;
+            border: 1px solid #ccc;
+            font-size: 16px;
+        }
+
+        button {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+            border: none;
+            background-color: #007bff;
+            color: white;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        #result {
+            font-weight: bold;
+            font-size: 18px;
+            margin-top: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>DIGIT REVERSAL UTILITY</h2>
+        <p>Enter a positive or negative number to see its digits reversed.</p>
+
+        <h5>Enter Number</h5>
+        <input type="number" id="input1" placeholder="e.g., 12345 or -9876">
+        <p id="result"></p>
+
+        <button onclick="reverseDigits()">Reverse Number</button>
+    </div>
+
+    <script>
+        function reverseDigits() {
+            let num = document.getElementById("input1").value.trim();
+            let result = document.getElementById("result");
+
+            result.innerHTML = "";
+
+            if (num === "") {
+                result.style.color = "red";
+                result.innerHTML = "Error: Please enter a number!";
+                return;
+            }
+
+            if (!/^[-]?\d+$/.test(num)) {
+                result.style.color = "red";
+                result.innerHTML = "Error: Only integers are allowed!";
+                return;
+            }
+
+            let sign = "";
+            if (num[0] === "-") {
+                sign = "-";
+                num = num.substring(1);
+            }
+
+            let reversed = num.split("").reverse().join("");
+            result.style.color = "green";
+            result.innerHTML = sign + reversed;
+        }
+    </script>
+</body>
+</html>
